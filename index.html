@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dual-System Visual Navigation with Flow Matching and a World Model · Dongze Li</title>
-<meta name="description" content="Several paths may point toward the same visual goal, yet only some leave enough room to pass an obstacle.">
-<meta property="og:title" content="Dual-System Visual Navigation with Flow Matching and a World Model">
+<title>基于潜空间流匹配与世界模型的双系统视觉导航 · 李东泽</title>
+<meta name="description" content="利用 ViMoA 生成候选轨迹，通过世界模型并行预测未来视觉特征，评估轨迹并完成闭环导航。">
+<meta property="og:title" content="基于潜空间流匹配与世界模型的双系统视觉导航">
 <meta property="og:image" content="media/nav-first-clean.jpg">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="layout.css">
@@ -21,11 +21,11 @@
   url.searchParams.delete('lang');
   try{history.replaceState(history.state,'',url.href)}catch{}
  }
- document.documentElement.lang=preference==='zh'?'zh-CN':'en';
+ document.documentElement.lang=preference==='en'?'en':'zh-CN';
 })();
 </script>
 <script defer src="player.js"></script></head>
-<body id="p1"><button id="lang">中文</button><main>
+<body id="p1"><button id="lang">English</button><main>
 <header><h1><span lang="en">Dual-System Visual Navigation with Flow Matching and a World Model</span><span lang="zh-CN">基于潜空间流匹配与<span class="line">世界模型的双系统视觉导航</span></span></h1><div class="byline"><span lang="en">Dongze Li</span><span lang="zh-CN">李东泽</span><i>·</i><span lang="en">Northeastern University</span><span lang="zh-CN">东北大学</span></div></header>
 <section id="abstract"><div class="text"><h2><span lang="en">Abstract</span><span lang="zh-CN">项目概述</span></h2><p><span lang="en">Several paths may point toward the same visual goal, yet only some leave enough room to pass an obstacle. We pair <a href="https://vimoa-nav.github.io/">ViMoA</a>, a latent flow matching policy, with an action-conditioned world model. ViMoA proposes eight trajectories. The world model predicts how the view would change over the first four steps of each trajectory. The robot selects a path based on obstacle risk and visual similarity to the goal, then replans as new observations arrive.</span><span lang="zh-CN">朝向同一目标的多条轨迹，可能只有部分能留出足够的避障空间。我们将潜空间流匹配策略 <a href="https://vimoa-nav.github.io/">ViMoA</a> 与动作条件世界模型结合。ViMoA 先生成 8 条候选轨迹，世界模型再并行预测每条轨迹未来 4 步的视觉特征。机器人根据避障安全性与目标匹配度选择轨迹，执行一小段后，结合新观测重新规划。</span></p></div></section>
 <section class="gray"><div class="wrap"><h2><span lang="en">Real-World Demo</span><span lang="zh-CN">实车导航演示</span></h2>
